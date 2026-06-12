@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document xmlns:meta="http://example.com/meta">
+  <meta:section id="edge-cases">
+    <heading level="1">XML edge cases</heading>
+
+    <!-- CDATA: special characters without escaping -->
+    <p><![CDATA[Price < $100 & "free" shipping applies.]]></p>
+
+    <!-- Nested <p> inside another <p> (valid XML; uncommon but supported by .//p) -->
+    <p>Outer wrapper before.
+      <p>Inner nested paragraph with plain text.</p>
+      Outer wrapper after.</p>
+
+    <!-- <p> nested inside a block container (document-order extraction) -->
+    <blockquote>
+      <p>Quoted nested paragraph with a misspeling.</p>
+    </blockquote>
+
+    <!-- Inline markup inside <p> -->
+    <p>See <b>bold</b> text and <i>italic</i> formatting here.</p>
+
+    <!-- Plain paragraph (control: should stay unchanged with no corrections) -->
+    <p>No errors in this clean paragraph.</p>
+  </meta:section>
+</document>
